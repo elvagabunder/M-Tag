@@ -1,2 +1,27 @@
 // For information on how to create your own theme, please refer to:
 // https://ionicframework.com/docs/theming/
+
+// Couleurs relevées sur l'appli M (thème sombre)
+:root,
+:root.md,
+:root.ios {
+  --m-cyan: #95d9ea;
+  --m-carte: #2b2730;
+
+  --ion-background-color: #16111a;
+  --ion-background-color-rgb: 22, 17, 26;
+  --ion-text-color: #ffffff;
+  --ion-text-color-rgb: 255, 255, 255;
+  --ion-item-background: #211d25;
+  --ion-toolbar-background: #403c44;
+  --ion-tab-bar-background: #403c44;
+  --ion-tab-bar-color: #ffffff;
+  --ion-tab-bar-color-selected: var(--m-cyan);
+
+  --ion-color-primary: #b39ddb;
+  --ion-color-primary-rgb: 179, 157, 219;
+  --ion-color-primary-contrast: #000000;
+  --ion-color-primary-contrast-rgb: 0, 0, 0;
+  --ion-color-primary-shade: #9e8ac1;
+  --ion-color-primary-tint: #bba7df;
+}

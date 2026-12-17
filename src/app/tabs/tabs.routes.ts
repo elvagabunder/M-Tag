@@ -8,27 +8,45 @@ export const routes: Routes = [
     component: TabsPage,
     children: [
       {
-        path: 'tab1',
-        loadComponent: () => import('../tab1/tab1.page').then((m) => m.Tab1Page),
+        path: 'carte',
+        loadComponent: () => import('../carte/carte.page').then((m) => m.CartePage),
       },
       {
-        path: 'tab2',
-        loadComponent: () => import('../tab2/tab2.page').then((m) => m.Tab2Page),
+        path: 'services',
+        data: { titre: 'Services' },
+        loadComponent: () => import('../a-venir/a-venir.page').then((m) => m.AVenirPage),
       },
       {
-        path: 'tab3',
-        loadComponent: () => import('../tab3/tab3.page').then((m) => m.Tab3Page),
+        path: 'itineraire',
+        loadComponent: () => import('../itineraire/itineraire.page').then((m) => m.ItinerairePage),
+      },
+      {
+        path: 'horaires',
+        loadComponent: () => import('../horaires/horaires.page').then((m) => m.HorairesPage),
+      },
+      {
+        path: 'horaires/ligne/:ligneId',
+        loadComponent: () => import('../ligne/ligne.page').then((m) => m.LignePage),
+      },
+      {
+        path: 'horaires/arret/:code',
+        loadComponent: () => import('../arret/arret.page').then((m) => m.ArretPage),
+      },
+      {
+        path: 'favoris',
+        data: { titre: 'Favoris' },
+        loadComponent: () => import('../a-venir/a-venir.page').then((m) => m.AVenirPage),
       },
       {
         path: '',
-        redirectTo: '/tabs/tab1',
+        redirectTo: '/tabs/carte',
         pathMatch: 'full',
       },
     ],
   },
   {
     path: '',
-    redirectTo: '/tabs/tab1',
+    redirectTo: '/tabs/carte',
     pathMatch: 'full',
   },
 ];
