@@ -1,0 +1,407 @@
+JOURNAL DE MES PROMPTS IA — Eduardo Munoz
+BUT MMI 3e année — IUT Grenoble
+=========================================================
+
+Objectif de ce fichier
+----------------------
+Ce journal liste tous les prompts que j'ai envoyés à l'IA (Claude) pendant
+ce projet, pour que mon enseignant puisse évaluer comment j'utilise l'IA
+dans mon apprentissage.
+
+Règles que j'ai données à l'IA (voir STUDY-BUDDY-INSTRUCTIONS.MD et
+« My Learning Context — Eduardo Munoz.pdf ») :
+- l'IA est un tuteur, pas quelqu'un qui fait le travail à ma place ;
+- elle pose des questions et donne des indices au lieu de donner les réponses ;
+- elle n'écrit jamais mon code ni mes rendus notés ;
+- je dois pouvoir expliquer et défendre chaque partie de mon travail.
+
+Comment lire ce journal
+-----------------------
+- « Question de l'IA » : la question ou la consigne que l'IA m'a donnée
+  juste avant mon prompt. Seule la question est reprise, sans les
+  explications qui l'accompagnaient.
+- « Mon prompt » : ce que j'ai écrit. Les fautes d'orthographe ont été
+  corrigées ; le sens et le contenu sont inchangés.
+
+
+=========================================================
+SÉANCE DU 14/12/2026
+=========================================================
+
+Prompt 1
+--------
+Mon prompt :
+Lis « My Learning Context — Eduardo Munoz » et « STUDY-BUDDY-INSTRUCTIONS ».
+
+Prompt 2
+--------
+Question de l'IA :
+Remplis le bloc de départ (tâche, deadline, énergie, ce que tu sais déjà,
+objectif de la séance) et choisis un protocole (résolution de problème,
+révision de concept, prépa exam, teach-back ou apprendre).
+
+Mon prompt :
+Fais un fichier texte dans M-Tag (où il y a tous les fichiers PDF, etc.) et
+mets tous mes prompts (sans les fautes d'orthographe) pour que le prof puisse
+ensuite évaluer l'utilisation de l'IA dans mon apprentissage.
+
+Prompt 3
+--------
+Question de l'IA :
+J'ajoute chaque nouveau prompt au journal au fur et à mesure ?
+
+Mon prompt :
+Oui, à chaque prompt.
+
+Prompt 4
+--------
+Question de l'IA :
+On reprend ? Remplis le bloc de départ et choisis un protocole.
+
+Mon prompt :
+Tâche : ajouter l'API M-Tag (https://data.mobilites-m.fr/donnees) sur mon site
+Deadline : 1 h 30 min
+Énergie aujourd'hui (1–5) : 3
+Ce que je sais déjà / ce que j'ai essayé : ajout de composants, modification
+de app.routes.ts
+Objectif de la séance : apprendre à utiliser des API dans un projet Ionic
+
+Prompt 5
+--------
+Question de l'IA :
+Niveau 1 : trouve dans la doc une URL de l'API qui renvoie une liste de
+lignes ou d'arrêts, et ouvre-la dans ton navigateur. Qu'est-ce qui
+s'affiche, et quels sont les 2 ou 3 premiers noms de champs que tu vois ?
+
+Mon prompt :
+Il s'affiche du JSON, les 3 premiers champs sont gtfsId, id et code.
+
+Prompt 6
+--------
+Question de l'IA :
+Que représente un seul de ces blocs : une ligne de tram/bus, un arrêt, ou
+autre chose ? Et quel champ te permet de le savoir ?
+
+Mon prompt :
+Il représente un arrêt, avec un code unique pour chaque arrêt. Ce qui m'a
+permis de le savoir, c'est le champ name qui dit « Oxford » (nom d'un arrêt).
+
+Prompt 7
+--------
+Question de l'IA :
+Une ligne peut aussi porter un nom de lieu (son terminus). Quel autre champ
+de ce bloc prouverait que c'est bien un point précis sur une carte, et pas
+un trajet ?
+
+Mon prompt :
+Je ne sais pas, je pense que c'est peut-être le SEM ?
+
+Prompt 8
+--------
+Question de l'IA :
+Dans un jeu, tu veux placer un coffre à un endroit précis de la map. De
+quelles 2 informations le jeu a-t-il besoin ?
+
+Mon prompt :
+La ville et la rue ?
+
+Prompt 9
+--------
+Question de l'IA :
+Une rue peut faire 2 km. Dans Godot, la propriété position d'un sprite
+contient deux valeurs : sont-elles des mots ou des nombres, et comment
+s'appellent-elles ?
+
+Mon prompt :
+Ces valeurs sont des nombres, et c'est la position x et y.
+
+Prompt 10
+---------
+Question de l'IA :
+Dans le bloc « Oxford », quels sont les deux champs qui contiennent des
+nombres à virgule et jouent le rôle de x et y ?
+
+Mon prompt :
+C'est la latitude et la longitude ! Par exemple :
+"lat": 45.19372,
+"lon": 5.73233,
+
+Prompt 11
+---------
+Question de l'IA :
+En une phrase et avec tes mots : pourquoi la présence de lat et lon prouve
+que ce bloc est un arrêt et pas une ligne ?
+
+Mon prompt :
+Car c'est un point précis sur la carte, et pas une information plus large
+comme la ville uniquement.
+
+Prompt 12
+---------
+Question de l'IA :
+Niveau 2 : lis la première partie de https://angular.dev/guide/http/setup.
+Quelle fonction dois-tu ajouter dans providers (dans main.ts), et d'où
+l'importes-tu ?
+
+Mon prompt :
+Je dois ajouter la fonction provideHttpClient(), et la complétion
+automatique me dit de l'importer depuis @angular/common/http.
+
+Prompt 13
+---------
+Question de l'IA :
+Pourquoi l'activer dans main.ts plutôt que directement dans tab1.page.ts,
+l'onglet où tu vas afficher les arrêts ?
+
+Mon prompt :
+Car comme ça, je peux l'utiliser dans toutes les pages.
+
+Prompt 14
+---------
+Question de l'IA :
+Niveau 3 : génère un service avec « ionic generate service services/mtag »
+et ouvre le fichier créé. D'après toi, que veut dire
+@Injectable({ providedIn: 'root' }) ?
+
+Mon prompt :
+Je ne trouve pas @Injectable({ providedIn: 'root' }). Et explique-moi aussi
+plus en détail ce qu'est un service en Ionic.
+
+Prompt 15
+---------
+Question de l'IA :
+Si tab1 et tab3 utilisent toutes les deux le service Mtag, combien
+d'exemplaires du service existent dans l'app, et pourquoi ?
+
+Mon prompt :
+Il en existe un seul, car tab1 et tab2 accèdent au même service.
+
+Prompt 16
+---------
+Question de l'IA :
+Mission : dans mtag.ts, écris une méthode qui fait un http.get() sur ton
+URL des arrêts, en t'inspirant de l'exemple Leaderboard (un autre problème).
+Dis-moi quand c'est fait.
+
+Mon prompt :
+Lis à nouveau « My Learning Context — Eduardo Munoz » et
+« STUDY-BUDDY-INSTRUCTIONS », j'ai fait quelques changements.
+
+Prompt 17
+---------
+Question de l'IA :
+Ta mission ne change pas : écris la méthode http.get() dans mtag.ts.
+Dis-moi quand c'est fait.
+
+Mon prompt :
+C'est fait, j'ai ajouté l'API avec l'URL pour récupérer toutes les routes
+des différents bus et trams.
+
+Prompt 18
+---------
+Question de l'IA :
+Ligne 9 de mtag.ts : compare-la avec mon exemple, il manque le type de la
+réponse (corrige-le toi-même). Puis explique avec tes mots :
+1. Que fait la ligne 6 ?
+2. Que fait la ligne 9, et qu'est-ce qu'elle renvoie exactement ?
+
+Mon prompt :
+1. Il demande l'outil HTTP que j'avais ajouté dans le main.ts. Par contre, je
+ne comprends pas ce que c'est exactement ni pourquoi on en a besoin. Je ne
+comprends pas le inject(HttpClient) ni la fonction provideHttpClient().
+
+Prompt 19
+---------
+Question de l'IA :
+Imagine que tu supprimes provideHttpClient() de main.ts, mais que tu gardes
+inject(HttpClient) dans ton service. Dans l'exemple de Zelda (le grappin),
+qu'est-ce que ça donne, et que va-t-il se passer quand l'app démarre ?
+
+Mon prompt :
+Quand l'app démarre, il y aura une erreur, car elle demande à recevoir les
+données mais il n'y a pas de réponse, car Angular ne se dirige vers aucune URL
+pour récupérer des réponses. Dans l'exemple de Zelda, c'est comme si j'ouvrais
+l'inventaire pour équiper le grappin sans l'avoir encore débloqué.
+
+Prompt 20
+---------
+Question de l'IA :
+Dans Zelda, le grappin n'est pas débloqué et tu essaies de l'équiper. Est-ce
+que tu arrives jusqu'au moment de viser une cible et de tirer ? Alors dans
+ton service, l'erreur arrive à la ligne 6 (inject) ou à la ligne 9
+(http.get) ?
+
+Mon prompt :
+L'erreur arrive à la ligne 9, car il fait la demande mais il n'y a aucune
+réponse.
+
+Prompt 21
+---------
+Question de l'IA :
+Ton app affiche dans la console « NullInjectorError: No provider for
+HttpClient ». Quel fichier ouvres-tu en premier pour la corriger, et
+pourquoi celui-là ?
+
+Mon prompt :
+Ajoute les questions que tu me poses au journal de prompts.
+
+Prompt 22
+---------
+Question de l'IA (reposée après la mise à jour du journal) :
+Ton app affiche dans la console « NullInjectorError: No provider for
+HttpClient ». Quel fichier ouvres-tu en premier pour la corriger, et
+pourquoi celui-là ?
+
+Mon prompt :
+Je vais vérifier le main.ts, car c'est là qu'on fait l'import et l'appel de
+l'outil qui va nous permettre de faire des requêtes vers des URL.
+
+Prompt 23
+---------
+Question de l'IA :
+La ligne 9 renvoie-t-elle directement la liste des routes, ou autre chose ?
+Si c'est autre chose, quoi, et pourquoi d'après toi ?
+
+Mon prompt :
+Normalement, la ligne 9 renvoie du JSON avec toutes les infos des
+différentes lignes.
+
+Prompt 24
+---------
+Question de l'IA :
+Le serveur met environ 0,3 seconde à répondre ; la ligne 9 s'exécute en
+quelques microsecondes. Au moment exact où la ligne 9 se termine, est-ce que
+la réponse du serveur est déjà arrivée ?
+
+Mon prompt :
+Non.
+
+Prompt 25
+---------
+Question de l'IA :
+Donc la ligne 9 renvoie autre chose que le JSON (comme l'état d'attente
+quand tu cliques sur « Jouer » dans Fortnite). Comment s'appelle ce que
+renvoie http.get() à la place des données ?
+
+Mon prompt :
+Il renvoie un Observable, mais je ne comprends toujours pas ce que ça
+signifie.
+
+Prompt 26
+---------
+Question de l'IA (après une explication de l'Observable avec le bouton
+« Jouer » de Fortnite) :
+Dans ta page, tu écris seulement « this.mtag.getRoutes(); ». Est-ce qu'une
+requête part vers le serveur M-Tag ? Pourquoi ?
+
+Mon prompt :
+Du coup, un Observable, c'est une requête prête à l'avance, avant qu'on la
+demande. Et une fois qu'on fait la demande (appuyer sur un bouton « afficher
+les arrêts du tram B »), la requête va s'envoyer instantanément, car elle
+était déjà prête.
+
+Prompt 27
+---------
+Question de l'IA :
+Dans Fortnite, quand tu appuies sur « Jouer », est-ce que la partie est
+trouvée tout de suite aussi ? Alors pour M-Tag, qu'est-ce que « prête » rend
+rapide, et qu'est-ce que ça ne rend pas plus rapide ?
+
+Mon prompt :
+Je pense qu'avoir la requête prête à l'avance rend l'application Ionic plus
+rapide, mais la réponse dépend de la connexion et du serveur.
+
+Prompt 28
+---------
+Question de l'IA :
+Imagine une app sans Observable, qui resterait figée jusqu'à la réponse du
+serveur (5 secondes avec une mauvaise connexion). Pendant ces 5 secondes,
+que pourrais-tu faire dans l'app ? Et qu'est-ce que ça te dit sur le vrai
+rôle de l'Observable ?
+
+Mon prompt :
+Je ne sais pas. Peut-être que l'Observable nous permet de ne pas arrêter
+l'application pendant une requête, ce qui nous permet de mettre une
+animation de chargement ou un truc comme ça ?
+
+
+=========================================================
+SUITE DE LA SÉANCE, LE 15/12/2026
+=========================================================
+
+Prompt 29
+---------
+Question de l'IA :
+Dans ta page, tu écris seulement « this.mtag.getRoutes(); ». Est-ce qu'une
+requête part vers le serveur M-Tag ? Pourquoi ?
+
+Mon prompt :
+Je pense que oui, la requête part vers le serveur, car on a fait toute la
+configuration avec le main.ts et le service mtag.ts.
+
+Prompt 30
+---------
+Question de l'IA :
+Niveau 4, expérience : dans tab1.page.ts, demande ton service Mtag à Angular,
+puis écris seulement « this.mtag.getRoutes(); » dans le constructor. Ouvre
+l'onglet Réseau du navigateur (F12) et filtre avec « mobilites ». Combien de
+requêtes vers M-Tag vois-tu ? Et dans l'exemple de Fortnite, quel geste
+manque-t-il ?
+
+Mon prompt :
+C'est quoi, le constructor ?
+
+Prompt 31
+---------
+Question de l'IA (après un exemple de classe Ennemi, créée deux fois avec
+new, dont le constructor affiche un message) :
+Combien de fois « Un ennemi apparaît ! » s'affiche dans la console, et
+pourquoi ?
+
+Mon prompt :
+Le message apparaît 2 fois, car on a créé 2 ennemis dans des const
+différentes (a et b).
+
+Prompt 32
+---------
+Question de l'IA :
+Dans tab1.page.ts, demande le service Mtag à Angular et ajoute un constructor
+qui contient seulement l'appel à getRoutes(). Lance l'app et filtre l'onglet
+Réseau avec « mobilites ». Combien de requêtes vers M-Tag vois-tu ?
+
+Mon prompt :
+Donne-moi un exemple de code en Angular qui utilise un constructeur.
+
+Prompt 33
+---------
+Question de l'IA (après un exemple sur un autre problème, l'inventaire de
+Link) :
+Adapte cette structure dans tab1.page.ts avec ton service Mtag et ta méthode
+getRoutes(). Combien de requêtes vers M-Tag vois-tu dans l'onglet Réseau ?
+
+Mon prompt (en anglais) :
+Read the study buddy instructions and learning context again, I made some
+changes.
+
+Prompt 34
+---------
+Question de l'IA (en anglais, traduite ici) :
+Dans tab1.page.ts, injecte ton service Mtag, puis ajoute un constructor qui
+appelle getRoutes(), s'abonne avec subscribe et affiche le résultat dans la
+console. Quand ça marche, explique avec tes mots : quel est le rôle du
+service, et quel est le rôle de la page ?
+
+Mon prompt (en anglais) :
+What is subscribe?
+
+Prompt 35
+---------
+Question de l'IA (en anglais, traduite ici) :
+Un code affiche 'A', puis appelle getTopScores().subscribe(...) qui affiche
+'B' à l'intérieur, puis affiche 'C'. Prédis l'ordre des messages dans la
+console, et dis-moi pourquoi.
+
+Mon prompt (en anglais) :
+The order will be A, C and then B, because in
+this.leaderboard.getTopScores().subscribe((scores) it waits for the answer
+from the M-Tag server.

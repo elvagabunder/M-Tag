@@ -1,8 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import {
   IonHeader, IonToolbar, IonTitle, IonContent, IonButtons, IonMenuButton,
 } from '@ionic/angular';
 import { ExploreContainerComponent } from '../explore-container/explore-container.component';
+
+import { Mtag } from '../services/mtag';
 
 @Component({
   selector: 'app-tab1',
@@ -13,4 +15,13 @@ import { ExploreContainerComponent } from '../explore-container/explore-containe
     ExploreContainerComponent,
   ],
 })
-export class Tab1Page {}
+export class Tab1Page {
+
+  private mtag = inject(Mtag);
+
+  constructor() {
+    this.mtag.getRoutes().subscribe((routes) => {
+      console.log('Routes:', routes);
+    });
+  }
+}
