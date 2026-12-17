@@ -1,0 +1,34 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/horaires" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>Ligne {{ ligne()?.shortName }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  @if (ligne(); as l) {
+    <div class="entete-ligne">
+      <app-badge-ligne [nom]="l.shortName" [couleur]="l.color" [texte]="l.textColor" />
+      <span>{{ l.longName }}</span>
+    </div>
+  }
+
+  @if (erreur()) {
+    <p class="message">{{ erreur() }}</p>
+  } @else if (!arrets().length) {
+    <p class="message"><ion-spinner></ion-spinner></p>
+  }
+
+  <ion-list>
+    @for (a of arrets(); track a.code) {
+      <ion-item [routerLink]="['/tabs/horaires/arret', a.code]" [queryParams]="{ nom: a.name }">
+        <ion-label>
+          <h3>{{ a.name }}</h3>
+          <p>{{ a.city }}</p>
+        </ion-label>
+      </ion-item>
+    }
+  </ion-list>
+</ion-content>

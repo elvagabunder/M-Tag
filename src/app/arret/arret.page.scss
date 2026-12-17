@@ -1,0 +1,31 @@
+.direction {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.destination {
+  flex: 1;
+}
+
+.passages {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  white-space: nowrap;
+
+  span:first-child {
+    font-size: 1.15em;
+    font-weight: 700;
+  }
+}
+
+.temps-reel {
+  color: var(--m-cyan);
+}
+
+.legende {
+  font-size: 0.85em;
+  color: var(--ion-color-medium);
+}

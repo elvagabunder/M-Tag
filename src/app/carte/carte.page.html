@@ -1,0 +1,37 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Carte</ion-title>
+  </ion-toolbar>
+
+  <ion-toolbar>
+    <ion-segment [scrollable]="true" [value]="categorie()" (ionChange)="choisirCategorie($event.detail.value)">
+      @for (c of categories; track c.nom) {
+        <ion-segment-button [value]="c.nom">
+          <ion-label>{{ c.nom }}</ion-label>
+        </ion-segment-button>
+      }
+    </ion-segment>
+  </ion-toolbar>
+
+  <ion-toolbar>
+    <ion-select
+      class="ion-padding-horizontal"
+      label="Ligne"
+      interface="popover"
+      [value]="ligneId()"
+      (ionChange)="choisirLigne($event.detail.value)"
+    >
+      <ion-select-option value="">Toutes</ion-select-option>
+      @for (l of lignesFiltrees(); track l.id) {
+        <ion-select-option [value]="l.id">{{ l.shortName }} – {{ l.longName }}</ion-select-option>
+      }
+    </ion-select>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [scrollY]="false">
+  <div #map class="map"></div>
+</ion-content>

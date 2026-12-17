@@ -1,0 +1,47 @@
+.lieux {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.champs {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.date-heure {
+  display: flex;
+  gap: 16px;
+}
+
+.resume {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+ion-icon[name='walk'] {
+  font-size: 24px;
+}
+
+.etape {
+  display: grid;
+  grid-template-columns: 44px 56px 1fr;
+  align-items: start;
+  gap: 8px;
+  padding: 10px 0;
+
+  > ion-icon,
+  > app-badge-ligne {
+    justify-self: center;
+  }
+
+  p {
+    margin: 4px 0 0;
+  }
+}

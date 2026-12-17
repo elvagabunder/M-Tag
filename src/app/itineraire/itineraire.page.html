@@ -1,0 +1,111 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Recherche d'itinéraire</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="lieux">
+    <div class="champs">
+      <app-recherche-lieu label="Départ" [(lieu)]="depart" />
+      <app-recherche-lieu label="Arrivée" [(lieu)]="arrivee" />
+    </div>
+    <ion-button fill="outline" shape="round" aria-label="Inverser départ et arrivée" (click)="inverser()">
+      <ion-icon slot="icon-only" name="swap-vertical"></ion-icon>
+    </ion-button>
+  </div>
+
+  <section class="carte">
+    <h2>Date & heure</h2>
+    <ion-select
+      label="Préférence"
+      interface="popover"
+      [value]="arriverAvant()"
+      (ionChange)="arriverAvant.set($event.detail.value)"
+    >
+      <ion-select-option [value]="false">Partir après</ion-select-option>
+      <ion-select-option [value]="true">Arriver avant</ion-select-option>
+    </ion-select>
+    <div class="date-heure">
+      <ion-input
+        type="date"
+        label="Date"
+        labelPlacement="stacked"
+        [value]="date()"
+        (ionInput)="date.set($any($event.detail.value))"
+      ></ion-input>
+      <ion-input
+        type="time"
+        label="Heure"
+        labelPlacement="stacked"
+        [value]="heure()"
+        (ionInput)="heure.set($any($event.detail.value))"
+      ></ion-input>
+    </div>
+  </section>
+
+  <ion-button expand="block" shape="round" [disabled]="!pret() || chargement()" (click)="rechercher()">
+    <ion-icon slot="start" name="navigate"></ion-icon>
+    Rechercher
+  </ion-button>
+
+  @if (chargement()) {
+    <p class="message"><ion-spinner></ion-spinner></p>
+  }
+  @if (message()) {
+    <p class="message">{{ message() }}</p>
+  }
+
+  @if (trajets().length) {
+    <p class="message">Touche un trajet pour voir le détail.</p>
+    <ion-accordion-group>
+      @for (t of trajets(); track $index) {
+        <ion-accordion [value]="'' + $index">
+          <ion-item slot="header">
+            <ion-label>
+              <h2>{{ t.startTime | date: 'HH:mm' }} → {{ t.endTime | date: 'HH:mm' }}</h2>
+              <div class="resume">
+                @for (e of t.legs; track $index) {
+                  @if (e.transitLeg) {
+                    <app-badge-ligne [nom]="e.routeShortName" [couleur]="e.routeColor" [texte]="e.routeTextColor" />
+                  } @else {
+                    <ion-icon name="walk" aria-label="Marche"></ion-icon>
+                  }
+                }
+              </div>
+            </ion-label>
+            <strong slot="end">{{ duree(t.duration) }}</strong>
+          </ion-item>
+
+          <div slot="content" class="ion-padding">
+            @for (e of t.legs; track $index; let premier = $first, dernier = $last) {
+              <div class="etape">
+                <span class="heure">{{ e.startTime | date: 'HH:mm' }}</span>
+                @if (e.transitLeg) {
+                  <app-badge-ligne [nom]="e.routeShortName" [couleur]="e.routeColor" [texte]="e.routeTextColor" />
+                  <div>
+                    <strong>{{ e.from.name }}</strong>
+                    <p>Direction {{ e.headsign }} · {{ duree(e.duration) }}</p>
+                    <p>Descendre à <strong>{{ e.to.name }}</strong> à {{ e.endTime | date: 'HH:mm' }}</p>
+                  </div>
+                } @else {
+                  <ion-icon name="walk"></ion-icon>
+                  <div>
+                    <strong>{{ premier ? nomDepart() : e.from.name }}</strong>
+                    <p>
+                      Marcher {{ e.distance | number: '1.0-0' }} m ({{ duree(e.duration) }}) jusqu'à
+                      {{ dernier ? nomArrivee() : e.to.name }}
+                    </p>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        </ion-accordion>
+      }
+    </ion-accordion-group>
+  }
+</ion-content>

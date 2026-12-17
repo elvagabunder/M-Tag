@@ -1,0 +1,29 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Horaires</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <app-recherche-lieu label="Chercher un arrêt" types="clusters" [lieu]="null" (lieuChange)="ouvrirArret($event)" />
+
+  @if (erreur()) {
+    <p class="message">{{ erreur() }}</p>
+  }
+
+  @for (groupe of groupes(); track groupe.nom) {
+    <section class="carte">
+      <h2>Lignes {{ groupe.nom }}</h2>
+      <div class="badges">
+        @for (l of groupe.lignes; track l.id) {
+          <a [routerLink]="['/tabs/horaires/ligne', l.id]" [attr.aria-label]="'Ligne ' + l.shortName">
+            <app-badge-ligne [nom]="l.shortName" [couleur]="l.color" [texte]="l.textColor" />
+          </a>
+        }
+      </div>
+    </section>
+  }
+</ion-content>

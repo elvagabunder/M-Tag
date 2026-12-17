@@ -1,0 +1,34 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/horaires" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ nom() || 'Arrêt' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  @if (erreur()) {
+    <p class="message">{{ erreur() }}</p>
+  } @else if (chargement()) {
+    <p class="message"><ion-spinner></ion-spinner></p>
+  } @else if (!directions().length) {
+    <p class="message">Aucun passage prévu pour le moment.</p>
+  }
+
+  @for (d of directions(); track d.cle) {
+    <section class="carte direction">
+      <app-badge-ligne [nom]="d.nom" [couleur]="d.couleur" [texte]="d.texte" />
+      <span class="destination">{{ d.destination }}</span>
+      <div class="passages">
+        @for (p of d.passages; track $index) {
+          <span [class.temps-reel]="p.tempsReel">{{ p.texte }}</span>
+        }
+      </div>
+    </section>
+  }
+
+  @if (directions().length) {
+    <p class="legende"><span class="temps-reel">En bleu</span> : temps réel. Sinon : horaire théorique.</p>
+  }
+</ion-content>

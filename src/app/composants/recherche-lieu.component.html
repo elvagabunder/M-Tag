@@ -1,0 +1,22 @@
+<ion-input
+  fill="outline"
+  labelPlacement="floating"
+  [label]="label()"
+  [clearInput]="true"
+  [value]="texte()"
+  (ionInput)="taper($event.detail.value)"
+></ion-input>
+
+@if (suggestions().length) {
+  <ion-list>
+    @for (s of suggestions(); track $index) {
+      <ion-item [button]="true" [detail]="false" (click)="choisir(s)">
+        <ion-icon slot="start" [name]="s.codeArret ? 'bus' : 'location'"></ion-icon>
+        <ion-label>
+          <h3>{{ s.nom }}</h3>
+          <p>{{ s.ville }}</p>
+        </ion-label>
+      </ion-item>
+    }
+  </ion-list>
+}
